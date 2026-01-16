@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <title>User Information Form</title>
+</head>
+<body>
+    
+    <!--<form action="/submit" method="POST">  This is what a real form should have
+        But since I don't have a server to go to, I wanted to see the form was successful.  
+        So I created little confirmation alert instead.-->
+     <form id="userForm">  
+        <h1>User Contact Form</h1>
+        <!-- Name field-->
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+         
+        <!-- Email field-->
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="example@example.com" required>
+
+         <!-- Passoword field checks with regex pattern for one uppercase letter and one number-->
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" minlength="6" pattern="(?=.*[A-Z])(?=.*\d).+" 
+        title="Must be 6 characters long include one uppercase letter and one number" required>
+        <!--documenting regex so I remember what I did.
+        () - groups a rule togehter.
+         ?= looks ahead.  But this will stop if the first char doesn't meet the criteria
+         .* lets it skip ahead any number of times so can keep going through the whole string.
+         need this so you don't stop if say the capital letter or number is not the first char.
+         [A-Z] capital letter. [a-z] would be lower case letter
+         \d number.
+        -->
+
+         <!-- Help Category Drop Down Box-->
+        <label for="help-category">What can we help with?</label>
+        <select id="help-category" name="help-category">
+            <option value="general"selected>General Question</option>
+            <option value="technical">Technical Support</option>
+            <option value="cust-support">Customer Support/Service</option>
+            <option value="feedback">Feedback/Suggestions</option>
+        </select>
+
+         <!-- Preferred Contact Radio Buttons-->
+        <fieldset>
+            <legend>Preferred Contact Method</legend>
+            <label for="email">
+                <input type="radio" id="email-contact" name="contact" value="email">
+                Email
+            </label>
+            <label for="text">
+                <input type="radio" id="text" name="contact" value="text" checked>
+                Text
+            </label>    
+            <label for="chat">
+                <input type="radio" id="chat" name="contact" value="chat">
+                Live Chat
+            </label>
+            <label for="pigeon">
+                <input type="radio" id="pigeon" name="contact" value="pigeon">
+                Carrier Pigeon
+            </label>
+         </fieldset>
+        
+        <!-- Message box-->
+        <label for="message">Message:</label>
+        <textarea id="message" name="message" rows="6" cols="50" placeholder="Write your message here." required></textarea>
+
+
+         <!-- Additional Interests Checkboxes-->  
+         <p>We would like to send you information about these areas we specialize in.</p> 
+                    
+        <fieldset>
+            <legend>Choose Your Interests</legend>
+            <label for="pigeon-care">
+                <input type="checkbox" id="pigeon-care" name="interests" value="pigeon-care" checked>
+                Carrier Pigeon Care
+            </label>
+            <label for="HTML">
+                <input type="checkbox" id="HTML" name="interests" value="HTML">
+                HTML
+            </label>
+            <label for="javascript">
+                <input type="checkbox" id="javascript" name="interests" value="javascript">
+                Javascript
+            </label>
+            <label for="CSS">
+                <input type="checkbox" id="CSS" name="interests" value="CSS">
+                CSS
+            </label>
+            <label for="Java">
+                <input type="checkbox" id="Java" name="interests" value="java">
+                Java
+            </label>
+        </fieldset>
+
+        
+
+        <!-- Submit Button--> 
+         <input type="submit" value="Submit" id="button">
+    </form>
+    
+
+    <script>
+        //Creating a popup box with a confirmation message.
+    const form = document.getElementById("userForm");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault(); // Stop actual submission. I searched how to stop html form from submitting.
+
+      const name = document.getElementById("name").value;
+
+      // Show a popup
+      alert(`Thank you, ${name}!\nYour form has been submitted`);
+
+      //clear the form
+      form.reset();
+    });
+  </script>
+</body>
+
+</html>

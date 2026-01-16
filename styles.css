@@ -1,0 +1,84 @@
+
+
+/* Body styling */
+body {
+    background-color: #f4f6f8;
+    display: flex;
+    justify-content: center; /*horizontal alignment of flexbox*/
+    padding: 20px;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Form container */
+form {
+    background-color: #ffffff;
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    width: 100%; /* when I tried 50% instead of having a max-width, got really narrow when I minimized the screen.*/
+    max-width: 500px;
+}
+
+/* Form headings and fieldsets */
+
+fieldset {
+    border: 2px solid #ccc;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+legend {
+    padding: 0 5px;
+    font-weight: bold;
+}
+    
+
+/* Labels and inputs */
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"], /*You can target by attribute type instead of id! Trying it here.  Not sure which is preferred*/
+input[type="email"],
+input[type="password"],
+select, 
+textarea {
+    width: 95%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family:Arial, Helvetica, sans-serif; /*I thought setting this in the body would make it apply everywhere but not so.*/
+}
+
+/* Submit button input[type="submit"]*/
+
+#button {
+    background-color: #0077cc;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#button:hover {
+    background-color: #03385e;
+}
+
+/* That paragarph in the middle */
+p {
+    margin-top:40px;
+    margin-bottom: 10px;
+    color:#03385e;
+    font-weight:bold;
+}
+    
